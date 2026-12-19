@@ -41,8 +41,8 @@
   .tag{color:var(--ember);margin-bottom:14px}
   .name{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(110px,19vw,220px);line-height:.85;letter-spacing:.02em;margin-top:14px;filter:url(#rough);text-shadow:0 0 50px rgba(120,170,220,.3)}
   .sub{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(30px,5vw,60px);line-height:1;letter-spacing:.3em;padding-left:.3em;margin-top:8px;color:var(--chalk);filter:url(#rough)}
-  h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:.03em;filter:url(#rough);max-width:14em}
-  .lead{font-size:clamp(18px,2.2vw,22px);line-height:1.55;color:#e9eef3;max-width:32em;margin-top:18px}
+  h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:.03em;filter:url(#rough);max-width:none;text-wrap:balance}
+  .lead{font-size:clamp(18px,2.2vw,22px);line-height:1.55;color:#e9eef3;max-width:46em;margin-top:18px;text-wrap:balance}
   .small-lead{color:var(--chalk);font-weight:500}
   .scroll-hint{margin-top:26px;font-size:14px;color:var(--chalk);opacity:.75}
 
@@ -54,7 +54,7 @@
   .hidden{display:none!important}
 
   .whispers{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:14px;align-items:center;min-height:10px}
-  .whispers li{background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 24px;font-size:18px;line-height:28px;max-width:34em;animation:rise .6s both}
+  .whispers li{background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 24px;font-size:18px;line-height:28px;max-width:40em;text-wrap:balance;animation:rise .6s both}
   .whispers li b{color:var(--ember);font-weight:500}
 
   .deck{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:30px;perspective:1400px}
@@ -68,11 +68,11 @@
   .front span{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--chalk);font-weight:500}
   .back{transform:rotateY(180deg);background:radial-gradient(90% 70% at 50% 25%,#2a2314,#0b0905 78%);border-color:var(--ember)}
   .back strong{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:32px;line-height:32px;letter-spacing:.04em;color:var(--ember)}
-  .back em{font-style:normal;font-size:15px;line-height:22px;color:#f1ece0}
+  .back em{font-style:normal;text-wrap:balance;font-size:15px;line-height:22px;color:#f1ece0}
 
   .night{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity 1.2s}
   .night.on{opacity:1;pointer-events:auto}
-  .nline{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:.04em;max-width:13em;min-height:2.2em;display:flex;align-items:center;justify-content:center;filter:url(#rough);transition:opacity .6s}
+  .nline{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:.04em;max-width:16em;text-wrap:balance;min-height:2.2em;display:flex;align-items:center;justify-content:center;filter:url(#rough);transition:opacity .6s}
   .nline.out{opacity:0}
   .nline .w{color:var(--ember)}
 
@@ -83,14 +83,14 @@
   .sus:hover:not(.done) .front{border-color:#fff}
   .sus .who{font-family:"Bebas Neue",Impact,sans-serif;font-size:30px;line-height:30px;letter-spacing:.05em}
   .sus .av{width:58px;height:58px;border-radius:50%;border:2px solid var(--chalk);display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:28px}
-  .sus q{font-size:16px;line-height:25px;color:#e9eef3;quotes:"« " " »"}
+  .sus q{text-wrap:balance;font-size:16px;line-height:25px;color:#e9eef3;quotes:"« " " »"}
   .sus .back strong{font-size:42px;line-height:42px}
   .sus .back.vil{border-color:var(--chalk);background:radial-gradient(90% 70% at 50% 25%,#12304a,#050d16 78%)}
   .sus .back.vil strong{color:var(--chalk)}
   .sus.done{cursor:default}
   .sus.turned{transform:rotateY(180deg)}
   .sus.picked .face{box-shadow:0 0 0 3px #fff}
-  .verdict{margin-top:28px;max-width:34em;background:var(--panel);border:1px solid var(--ember);border-radius:18px;padding:20px 26px;font-size:19px;line-height:30px;animation:rise .6s both}
+  .verdict{margin-top:28px;max-width:44em;text-wrap:balance;background:var(--panel);border:1px solid var(--ember);border-radius:18px;padding:20px 26px;font-size:19px;line-height:30px;animation:rise .6s both}
   .verdict b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:40px;line-height:44px;color:var(--ember);letter-spacing:.04em}
 
   .cabin{position:relative;width:260px;height:250px;margin-top:34px}
@@ -206,7 +206,7 @@
   <!-- 2 : cartes -->
   <section class="ch" id="c2">
     <div class="tag">Épreuve 2 &middot; Le tirage</div>
-    <h2>Cinq cartes. Retourne-les toutes.</h2>
+    <h2>Cinq cartes. <span style="white-space:nowrap">Retourne-les</span> toutes.</h2>
     <p class="lead small-lead"><span id="flipCount">0</span> / 5 cartes révélées</p>
     <div class="deck" id="deck"></div>
     <button class="btn hidden" id="toNight" data-next="3">La nuit tombe</button>
