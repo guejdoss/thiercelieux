@@ -4,282 +4,455 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Thiercelieux Corporation | Dossier candidat 4-0001</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#02060c">
+<title>Einat, presque villageoise</title>
 <style>
-  :root {
-    --paper: #f5f2ea;
-    --ink: #15191f;
-    --muted: #5b6270;
-    --rule: #d9d4c7;
-    --accent: #7a1f2b;
-    --col: 880px;
-    --u: 8px;
+  @font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url("fonts/poppins-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url("fonts/poppins-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Bebas Neue";font-weight:400;font-display:swap;src:url("fonts/bebas-neue-latin-400-normal.woff2") format("woff2")}
+
+  :root{
+    --night:#02060c;
+    --chalk:#dfe9f2;
+    --blue:#4a7ba6;
+    --moon:#f3f0e4;
+    --ember:#f0a43a;
+    --panel:rgba(0,0,0,.89);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 24px;
-    font-feature-settings: "tnum" 1, "cv11" 1;
-    -webkit-font-smoothing: antialiased;
-  }
-  .sheet {
-    max-width: var(--col);
-    margin: 0 auto;
-    padding: calc(var(--u) * 6) calc(var(--u) * 3) calc(var(--u) * 10);
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--night);
+    color:#fff;
+    font-family:"Poppins",Verdana,sans-serif;
+    font-size:15px;
+    line-height:24px;
+    min-height:100vh;
+    min-height:100svh;
+    overflow-x:hidden;
   }
 
-  /* en-tête */
-  .letterhead {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    column-gap: calc(var(--u) * 3);
-    padding-bottom: calc(var(--u) * 2);
-    border-bottom: 1px solid var(--ink);
-  }
-  .brand {
-    font-size: 13px;
-    line-height: 16px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .brand span {
-    display: block;
-    margin-top: 4px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: none;
-    color: var(--muted);
-  }
-  .ref {
-    font-size: 13px;
-    line-height: 16px;
-    color: var(--muted);
-    text-align: right;
-  }
+  /* scène de nuit */
+  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .star{animation:tw 4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+  .moonglow{animation:glow 7s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+  .fog{animation:drift 60s linear infinite alternate}
+  .fog.b{animation-duration:90s;animation-direction:alternate-reverse}
+  @keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
+  .eyes{animation:blink 9s infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes blink{0%,86%,100%{opacity:0}88%,96%{opacity:1}92%{opacity:1;transform:scaleY(.1)}}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay}
 
-  h1 {
-    margin-top: calc(var(--u) * 7);
-    font-size: 44px;
-    line-height: 48px;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    max-width: 14em;
+  /* page */
+  .stage{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+  .brand{text-align:center;margin-top:4px}
+  .kicker{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--chalk);opacity:.85}
+  .name{
+    font-family:"Bebas Neue",Impact,sans-serif;
+    font-weight:400;
+    font-size:clamp(88px,15vw,168px);
+    line-height:.86;
+    letter-spacing:.02em;
+    color:#fff;
+    margin-top:12px;
+    filter:url(#rough);
+    text-shadow:0 0 40px rgba(120,170,220,.25);
+    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;
   }
-  .lede {
-    margin-top: calc(var(--u) * 3);
-    max-width: 34em;
-    font-size: 19px;
-    line-height: 28px;
-    color: #2b313b;
+  .sub{
+    font-family:"Bebas Neue",Impact,sans-serif;
+    font-size:clamp(30px,4.6vw,54px);
+    line-height:1;
+    letter-spacing:.34em;
+    margin-top:6px;
+    padding-left:.34em;
+    color:var(--chalk);
+    filter:url(#rough);
+    animation:rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both;
   }
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-  /* fiche */
-  .section { margin-top: calc(var(--u) * 8); }
-  .section h2 {
-    font-size: 12px;
-    line-height: 16px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    padding-bottom: calc(var(--u) * 1.5);
-    border-bottom: 1px solid var(--rule);
+  .panel{
+    width:min(1000px,100%);
+    margin-top:28px;
+    background:var(--panel);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:22px 28px 22px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+    animation:rise 1s .3s cubic-bezier(.2,.7,.2,1) both;
   }
-  .rows { list-style: none; }
-  .row {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    column-gap: calc(var(--u) * 3);
-    padding: calc(var(--u) * 2) 0;
-    border-bottom: 1px solid var(--rule);
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .tab{
+    appearance:none;cursor:pointer;
+    font:700 15px/18px "Poppins",Verdana,sans-serif;
+    color:#fff;background:rgba(0,0,0,.89);
+    border:1px solid #fff;border-radius:20px;
+    padding:8px 22px;
+    transition:background .2s,color .2s,transform .2s;
   }
-  .row dt, .row .k {
-    font-size: 14px;
-    line-height: 24px;
-    color: var(--muted);
-  }
-  .row dd, .row .v { font-size: 16px; line-height: 24px; }
-  .row .v em {
-    display: block;
-    margin-top: 4px;
-    font-style: normal;
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--muted);
-  }
-  dl.rows { display: block; }
+  .tab:hover{transform:translateY(-2px)}
+  .tab[aria-selected="true"]{background:#fff;color:#000}
+  .tab:focus-visible,.btn:focus-visible,.flip:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 
-  /* observations */
-  .obs { list-style: none; counter-reset: o; }
-  .obs li {
-    counter-reset: none;
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    padding: calc(var(--u) * 2.5) 0;
-    border-bottom: 1px solid var(--rule);
+  .view{display:none;min-height:300px}
+  .view.on{display:block;animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:.04em}
+  p{color:#e9eef3}
+  .big{font-size:20px;line-height:32px;color:#fff;max-width:30em}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .chip{border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:4px 16px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+  .chip:hover{background:#fff;color:#000}
+
+  .count{
+    border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:26px 20px;text-align:center;
+    background:radial-gradient(120% 120% at 50% 0%,rgba(74,123,166,.22),rgba(0,0,0,0) 70%);
   }
-  .obs li::before {
-    counter-increment: o;
-    content: counter(o, decimal-leading-zero);
-    font-size: 13px;
-    line-height: 24px;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .obs h3 {
-    font-size: 17px;
-    line-height: 24px;
-    font-weight: 600;
-  }
-  .obs p {
-    margin-top: 4px;
-    max-width: 38em;
-    color: #2b313b;
-  }
+  .count b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:112px;line-height:100px;letter-spacing:.02em;filter:url(#rough)}
+  .count span{display:block;margin-top:10px;color:var(--chalk);font-size:14px;line-height:22px}
+
+  /* carte */
+  .cardwrap{display:flex;justify-content:center;perspective:1200px}
+  .flip{appearance:none;background:none;border:0;cursor:pointer;width:min(280px,70vw);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1);color:inherit}
+  .flip.turned{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;border:2px solid var(--chalk)}
+  .front{background:radial-gradient(90% 70% at 50% 30%,#12304a,#050d16 75%)}
+  .back{transform:rotateY(180deg);background:radial-gradient(90% 70% at 50% 30%,#2a2314,#0b0905 75%);border-color:var(--ember)}
+  .face small{font-size:12px;line-height:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--chalk)}
+  .back small{color:var(--ember)}
+  .face strong{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:54px;line-height:52px;letter-spacing:.06em}
+  .face em{font-style:normal;font-size:14px;line-height:22px;color:#e9eef3}
+  .eye{width:84px;height:84px}
+  .facts{list-style:none;margin-top:6px}
+  .facts li{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .facts li:last-child{border:0}
+  .facts span{color:var(--chalk);font-size:13px;line-height:24px;letter-spacing:.08em;text-transform:uppercase}
+  .hint{margin-top:14px;font-size:13px;color:var(--chalk);text-align:center}
+
+  /* plan */
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+  .step{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px;background:rgba(255,255,255,.02);transition:transform .25s,border-color .25s,background .25s}
+  .step:hover{transform:translateY(-4px);border-color:#fff;background:rgba(74,123,166,.12)}
+  .step small{display:block;font-size:12px;line-height:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);font-weight:700}
+  .step h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:28px;line-height:32px;letter-spacing:.05em;margin-top:6px}
+  .step p{margin-top:4px}
+  .step.wide{grid-column:1/-1}
 
   /* vidéo */
-  .video { display: none; margin-top: calc(var(--u) * 3); }
-  .video.on { display: block; }
-  .frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #0e1116;
-  }
-  .frame iframe, .frame video {
-    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-  }
-  .caption {
-    margin-top: calc(var(--u) * 1.5);
-    font-size: 13px;
-    line-height: 16px;
-    color: var(--muted);
-  }
+  .vid{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#05090e;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;text-align:center}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid .ph{padding:24px}
+  .vid .ph b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:44px;line-height:46px;letter-spacing:.06em}
+  .vid .ph span{color:var(--chalk)}
 
-  /* pied */
-  .attest {
-    margin-top: calc(var(--u) * 8);
-    padding-top: calc(var(--u) * 3);
-    border-top: 1px solid var(--ink);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: calc(var(--u) * 3);
-    align-items: end;
+  /* vote */
+  .vote{text-align:center;padding:10px 0 4px}
+  .vote .big{margin:12px auto 0}
+  .btn{
+    display:inline-block;appearance:none;cursor:pointer;text-decoration:none;
+    font:700 13px/26px "Poppins",Verdana,sans-serif;color:#000;background:#fff;
+    border:7px solid #fff;border-radius:15px;transition:transform .2s,box-shadow .2s;
   }
-  .attest p { max-width: 32em; }
-  .sign {
-    font-size: 13px;
-    line-height: 16px;
-    color: var(--muted);
-    text-align: right;
-  }
-  .sign b { display: block; font-weight: 600; color: var(--ink); font-size: 16px; line-height: 24px; }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,.18)}
+  .btn.xl{font-size:17px;line-height:30px;padding:0 26px;border-radius:20px;margin-top:26px}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);border-width:1px;padding:5px 18px;border-radius:20px;font-size:14px;line-height:22px}
+  .ballot{display:none;margin-top:26px}
+  .ballot.on{display:block;animation:fade .6s ease both}
+  .ballot b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:56px;line-height:56px;letter-spacing:.06em;color:var(--ember)}
+  .ballot p{margin-top:6px}
+  .vote .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 
-  @media (max-width: 640px) {
-    .sheet { padding: calc(var(--u) * 4) calc(var(--u) * 2.5) calc(var(--u) * 8); }
-    .letterhead { grid-template-columns: 1fr; row-gap: calc(var(--u) * 1); }
-    .ref { text-align: left; }
-    h1 { font-size: 34px; line-height: 40px; margin-top: calc(var(--u) * 5); }
-    .lede { font-size: 17px; line-height: 26px; }
-    .row { grid-template-columns: 1fr; row-gap: 2px; }
-    .obs li { grid-template-columns: 36px 1fr; }
-    .attest { grid-template-columns: 1fr; row-gap: calc(var(--u) * 3); }
-    .sign { text-align: left; }
+  .nav{display:flex;justify-content:space-between;margin-top:22px}
+  .nav .btn{visibility:visible}
+  .nav .btn[hidden]{visibility:hidden;display:inline-block}
+
+  .foot{margin-top:22px;font-size:12px;line-height:18px;color:var(--chalk);opacity:.7;text-align:center}
+
+  @media (max-width:760px){
+    .panel{padding:18px 16px}
+    .two{grid-template-columns:1fr;gap:24px}
+    .tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-4px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:0 0 auto;padding:7px 18px}
+    .steps{grid-template-columns:1fr}
+    .big{font-size:18px;line-height:28px}
+    .facts li{grid-template-columns:1fr;gap:0}
+    .count b{font-size:92px;line-height:84px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .eyes{opacity:0}
   }
 </style>
 </head>
 <body>
-<main class="sheet">
 
-  <header class="letterhead">
-    <div class="brand">Thiercelieux Corporation<span>Direction du capital humain, pôle villageois</span></div>
-    <div class="ref">Dossier n° 4-0001<br>Appel à candidatures, saison 4</div>
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#01040a"/>
+      <stop offset=".55" stop-color="#07182a"/>
+      <stop offset="1" stop-color="#0e2c46"/>
+    </linearGradient>
+    <radialGradient id="mg" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#cfe2f5" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#cfe2f5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fg" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8fb4d6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8fb4d6" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="crescent">
+      <rect width="100%" height="100%" fill="#fff"/>
+      <circle cx="1466" cy="168" r="40" fill="#000"/>
+    </mask>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+    </filter>
+    <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g id="stars"></g>
+  <circle class="moonglow" cx="1440" cy="168" r="150" fill="url(#mg)"/>
+  <circle cx="1440" cy="168" r="46" fill="#f3f0e4" mask="url(#crescent)"/>
+  <g id="far"></g>
+  <ellipse class="fog" cx="600" cy="700" rx="700" ry="90" fill="url(#fg)"/>
+  <g id="cabins" filter="url(#chalk)"></g>
+  <g id="near"></g>
+  <ellipse class="fog b" cx="1000" cy="800" rx="800" ry="80" fill="url(#fg)"/>
+  <g id="eyes"></g>
+  <rect y="885" width="1600" height="15" fill="#010203"/>
+</svg>
+
+<svg class="grain" width="100%" height="100%" aria-hidden="true">
+  <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#gr)"/>
+</svg>
+
+<main class="stage">
+  <header class="brand">
+    <div class="kicker">Saison 4 &middot; la dernière place</div>
+    <h1 class="name">EINAT</h1>
+    <div class="sub">PRESQUE VILLAGEOISE</div>
   </header>
 
-  <h1>Candidature de Einat, ancienne consultante en stratégie.</h1>
-  <p class="lede">Vous cherchez un profil atypique. J'ai passé cinq ans dans des comités où chacun dit « je suis d'accord » sans l'être. Je suis fan de l'émission, et ce dossier a été constitué dans le respect des procédures de la maison.</p>
-
-  <section class="section">
-    <h2>Fiche d'identité</h2>
-    <dl class="rows">
-      <div class="row"><dt>Prénom</dt><dd>Einat</dd></div>
-      <div class="row"><dt>Ville</dt><dd>Paris</dd></div>
-      <div class="row"><dt>Dernier poste</dt><dd>Consultante en stratégie et analyse financière<br><span style="font-size:14px;line-height:20px;color:var(--muted)">Clients banque et assurance, trois ans</span></dd></div>
-      <div class="row"><dt>Poste précédent</dt><dd>Analyste crédit, deux ans<br><span style="font-size:14px;line-height:20px;color:var(--muted)">Dossiers de PME et d'ETI</span></dd></div>
-      <div class="row"><dt>Statut actuel</dt><dd>Disponible du 11 au 18 février et du 14 au 27 avril 2027</dd></div>
-    </dl>
-  </section>
-
-  <section class="section">
-    <h2>Compétences vérifiables</h2>
-    <ol class="obs">
-      <li>
-        <div>
-          <h3>Mener un sujet jusqu'à la décision</h3>
-          <p>J'ai fait avancer des dossiers complexes avec beaucoup de monde autour de la table, jusqu'au vote final. Au village, cela s'appelle une assemblée.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Savoir à qui on peut prêter</h3>
-          <p>Pendant deux ans, mon métier consistait à décider si une entreprise méritait la confiance de la banque. Je repère assez bien quelqu'un qui a l'air fiable.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Tenir un rythme</h3>
-          <p>Je travaille vite, longtemps et sans me plaindre. Les nuits à rallonge ne m'effraient pas, les loups non plus.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Rester aimable pendant qu'on m'accuse</h3>
-          <p>Je l'ai pratiqué en comité de pilotage, avec un sourire poli. Aucun incident à signaler.</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="section">
-    <h2>Pièce jointe</h2>
-    <div class="video" id="video">
-      <div class="frame" id="frame"></div>
-      <p class="caption">Présentation de la candidate, 2 min 30. Durée conforme au règlement.</p>
+  <section class="panel" aria-label="Présentation">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="t0" aria-controls="v0" aria-selected="true">Le village</button>
+      <button class="tab" role="tab" id="t1" aria-controls="v1" aria-selected="false">Ma carte</button>
+      <button class="tab" role="tab" id="t2" aria-controls="v2" aria-selected="false">Mon plan</button>
+      <button class="tab" role="tab" id="t3" aria-controls="v3" aria-selected="false">Vidéo</button>
+      <button class="tab" role="tab" id="t4" aria-controls="v4" aria-selected="false">Le vote</button>
     </div>
-    <p id="no-video" class="caption" style="margin-top:24px">Vidéo de présentation jointe au formulaire officiel.</p>
+
+    <div class="view on" role="tabpanel" id="v0" aria-labelledby="t0">
+      <div class="two">
+        <div>
+          <h2>Le village dort. Une place reste libre.</h2>
+          <p class="big" style="margin-top:14px">Je connais les règles par coeur, le ton du narrateur et le silence qui suit une accusation. Je ne viens pas visiter la forêt. Je viens y jouer.</p>
+          <div class="chips"><span class="chip">Bluff</span><span class="chip">Stratégie</span><span class="chip">Intuition</span></div>
+        </div>
+        <div class="count">
+          <b id="nights">12</b>
+          <span id="nightsTxt">nuits avant le 31 décembre</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" role="tabpanel" id="v1" aria-labelledby="t1">
+      <div class="two">
+        <div>
+          <h2>Ma carte de rôle</h2>
+          <ul class="facts">
+            <li><span>Nom</span><div>Einat</div></li>
+            <li><span>Ville</span><div>Paris</div></li>
+            <li><span>Camp</span><div>Je ne dirai rien avant l'assemblée</div></li>
+            <li><span>Pouvoir</span><div>Parler au bon moment, et pas avant</div></li>
+            <li><span>Danger</span><div>Quelqu'un qui dit "faites-moi confiance" trop vite</div></li>
+          </ul>
+        </div>
+        <div>
+          <div class="cardwrap">
+            <button class="flip" id="flip" aria-label="Retourner la carte de rôle" aria-pressed="false">
+              <span class="face front">
+                <svg class="eye" viewBox="0 0 100 100" fill="none" stroke="#dfe9f2" stroke-width="3" filter="url(#chalk)" aria-hidden="true"><path d="M8 50 Q50 12 92 50 Q50 88 8 50Z"/><circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="6" fill="#dfe9f2"/></svg>
+                <small>Carte de rôle</small>
+                <em>Touche pour retourner</em>
+              </span>
+              <span class="face back">
+                <small>Rôle</small>
+                <strong>VILLAGEOISE</strong>
+                <em>Presque.</em>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" role="tabpanel" id="v2" aria-labelledby="t2">
+      <h2>Comment je joue</h2>
+      <div class="steps">
+        <div class="step"><small>Le jour</small><h3>J'écoute</h3><p>Je parle peu et je note qui parle trop. Celui qui s'explique avant qu'on lui demande attire mon regard.</p></div>
+        <div class="step"><small>La nuit</small><h3>Je dors mal</h3><p>Surtout si quelqu'un affirme qu'il a très bien dormi.</p></div>
+        <div class="step"><small>L'assemblée</small><h3>Je vote avec une raison</h3><p>Une raison que je peux dire à voix haute, devant tout le village, sans baisser les yeux.</p></div>
+        <div class="step"><small>Les quêtes</small><h3>Je les prends au sérieux</h3><p>Ceux qui s'en fichent sont suspects. Ceux qui sourient trop en les faisant, encore plus.</p></div>
+        <div class="step wide"><small>Le dernier mot</small><h3>Loup ou villageoise ?</h3><p>Si je suis loup, vous ne le saurez pas. Si je suis villageoise, vous le saurez trop tard.</p></div>
+      </div>
+    </div>
+
+    <div class="view" role="tabpanel" id="v3" aria-labelledby="t3">
+      <h2 style="margin-bottom:16px">Ma présentation au village</h2>
+      <div class="vid" id="vid">
+        <div class="ph" id="ph"><b>Bientôt dans la forêt</b><span>La vidéo arrive. Le village sera prévenu.</span></div>
+      </div>
+    </div>
+
+    <div class="view" role="tabpanel" id="v4" aria-labelledby="t4">
+      <div class="vote">
+        <h2>Le village doit trancher</h2>
+        <p class="big">Un vote, une voix, une dernière place. Chaque villageois a le droit de se tromper.</p>
+        <button class="btn xl" id="voteBtn">Voter pour Einat</button>
+        <div class="ballot" id="ballot" aria-live="polite">
+          <b>Vote enregistré</b>
+          <p>Le village a parlé. Elle ne dira pas qui elle soupçonne.</p>
+          <div class="row"><a class="btn ghost" href="https://shortaudition.net/loupsgarous" target="_blank" rel="noopener">Ouvrir le formulaire officiel</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="prev" hidden>&lt; Retour</button>
+      <button class="btn" id="next">Suivant &gt;</button>
+    </div>
   </section>
 
-  <footer class="attest">
-    <p>La candidate certifie sur l'honneur n'être ni loup-garou ni villageoise. Elle attend d'en savoir plus avant de se prononcer.</p>
-    <div class="sign"><b>Einat</b>Paris, décembre 2026</div>
-  </footer>
-
+  <p class="foot">Page de fan, faite avec amour pour le village de Thiercelieux.</p>
 </main>
 
 <script>
-  // Pour afficher la vidéo : coller ici le lien d'intégration (YouTube non répertorié, par exemple).
-  // Exemple : "https://www.youtube.com/embed/XXXXXXXXXXX"
-  var VIDEO_EMBED_URL = "";
+(function(){
+  // générateur déterministe pour que la forêt soit toujours la même
+  var s=7; function r(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 
-  if (VIDEO_EMBED_URL) {
-    var f = document.createElement("iframe");
-    f.src = VIDEO_EMBED_URL;
-    f.title = "Vidéo de présentation";
-    f.allow = "accelerometer; encrypted-media; picture-in-picture";
-    f.allowFullscreen = true;
-    document.getElementById("frame").appendChild(f);
-    document.getElementById("video").classList.add("on");
-    document.getElementById("no-video").style.display = "none";
+  // étoiles
+  var st=document.getElementById("stars");
+  for(var i=0;i<170;i++){
+    var c=el("circle",{cx:(r()*1600).toFixed(1),cy:(r()*520).toFixed(1),r:(r()*1.3+.3).toFixed(2),fill:"#dfeaf7","class":"star"},st);
+    c.style.animationDelay=(r()*4).toFixed(2)+"s";
+    c.style.animationDuration=(3+r()*4).toFixed(2)+"s";
   }
+
+  // sapins
+  function pine(g,x,base,h,w,fill){
+    var d="",tiers=5;
+    var pts=[[x,base-h]];
+    for(var t=1;t<=tiers;t++){
+      var y=base-h+h*(t/tiers)*0.92, hw=w*(t/tiers);
+      pts.push([x+hw*.5,y-h*.05],[x+hw*.28,y-h*.05]);
+    }
+    var left=[];
+    for(var t2=tiers;t2>=1;t2--){
+      var y2=base-h+h*(t2/tiers)*0.92, hw2=w*(t2/tiers);
+      left.push([x-hw2*.28,y2-h*.05],[x-hw2*.5,y2-h*.05]);
+    }
+    var all=pts.concat([[x+w*.06,base],[x-w*.06,base]]).concat(left);
+    el("polygon",{points:all.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "),fill:fill},g);
+  }
+  var far=document.getElementById("far");
+  for(var x=-40;x<1660;x+=34+r()*22){ pine(far,x,760,200+r()*170,70+r()*30,"#050d16"); }
+  el("rect",{x:0,y:740,width:1600,height:160,fill:"#050d16"},far);
+
+  // cabanes à la craie
+  var cb=document.getElementById("cabins");
+  function cabin(x,y,w,h,flip){
+    var g=el("g",{transform:"translate("+x+","+y+")"},cb);
+    var body="M0 "+h+" L0 "+(h*.42)+" Q0 0 "+(w/2)+" 0 Q"+w+" 0 "+w+" "+(h*.42)+" L"+w+" "+h+" Z";
+    el("path",{d:body,fill:"#06111b",stroke:"#5b8fba","stroke-width":3,"stroke-opacity":.7},g);
+    for(var i=1;i<6;i++){
+      var cx=w*i/6;
+      el("path",{d:"M"+cx+" "+h+" L"+cx+" "+(h*.12+Math.abs(w/2-cx)*.55),stroke:"#5b8fba","stroke-width":1.6,"stroke-opacity":.35,fill:"none"},g);
+    }
+    var dw=w*.2,dh=h*.36,dx=w*.5-dw/2;
+    el("rect",{x:dx,y:h-dh,width:dw,height:dh,fill:"#0a1a29",stroke:"#5b8fba","stroke-width":2.4,"stroke-opacity":.7},g);
+    el("rect",{x:dx+dw*.22,y:h-dh*.78,width:dw*.56,height:dh*.34,fill:"#2f587d","fill-opacity":.7},g);
+    el("path",{d:"M"+(w*.5)+" "+(h*.08)+" l0 -14",stroke:"#5b8fba","stroke-width":3,"stroke-opacity":.6},g);
+  }
+  cabin(-30,520,280,340); cabin(205,590,230,270);
+  cabin(1350,520,280,340); cabin(1180,600,210,260);
+
+  // sapins de premier plan
+  var near=document.getElementById("near");
+  [[420,880,330,130],[505,880,260,100],[640,880,380,150],[820,880,300,120],[960,880,360,140],[1090,880,280,110],[130,880,300,120],[1480,880,320,120],[40,880,260,100],[740,880,230,90]].forEach(function(a){pine(near,a[0],a[1],a[2],a[3],"#020509");});
+
+  // yeux dans la forêt
+  var eg=document.getElementById("eyes");
+  [[700,640],[1020,700]].forEach(function(p,i){
+    var g=el("g",{"class":"eyes"},eg); g.style.animationDelay=(i*4.3)+"s";
+    el("ellipse",{cx:p[0],cy:p[1],rx:6,ry:3.2,fill:"#f0a43a"},g);
+    el("ellipse",{cx:p[0]+22,cy:p[1],rx:6,ry:3.2,fill:"#f0a43a"},g);
+  });
+
+  // compte à rebours
+  var end=new Date("2026-12-31T23:59:59+01:00").getTime();
+  var n=Math.max(0,Math.ceil((end-Date.now())/86400000));
+  document.getElementById("nights").textContent=n;
+  document.getElementById("nightsTxt").textContent=(n>1?"nuits":"nuit")+" avant le 31 décembre";
+
+  // onglets
+  var tabs=[].slice.call(document.querySelectorAll(".tab")), views=[].slice.call(document.querySelectorAll(".view"));
+  var prev=document.getElementById("prev"), next=document.getElementById("next"), cur=0;
+  function go(i,push){
+    cur=Math.max(0,Math.min(tabs.length-1,i));
+    tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===cur?"true":"false");t.tabIndex=k===cur?0:-1;});
+    views.forEach(function(v,k){v.classList.toggle("on",k===cur);});
+    prev.hidden=cur===0; next.hidden=cur===tabs.length-1;
+    if(push!==false) history.replaceState(null,"","#"+cur);
+    tabs[cur].scrollIntoView({block:"nearest",inline:"center"});
+  }
+  tabs.forEach(function(t,k){
+    t.addEventListener("click",function(){go(k);});
+    t.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"){go(cur+1);tabs[cur].focus();}
+      if(e.key==="ArrowLeft"){go(cur-1);tabs[cur].focus();}
+    });
+  });
+  prev.addEventListener("click",function(){go(cur-1);});
+  next.addEventListener("click",function(){go(cur+1);});
+  var h=parseInt((location.hash||"").slice(1),10); go(isNaN(h)?0:h,false);
+
+  // carte
+  var flip=document.getElementById("flip");
+  flip.addEventListener("click",function(){var on=flip.classList.toggle("turned");flip.setAttribute("aria-pressed",on);});
+
+  // vote
+  document.getElementById("voteBtn").addEventListener("click",function(){
+    document.getElementById("ballot").classList.add("on");
+    this.textContent="Voté";
+  });
+
+  // vidéo : coller ici le lien d'intégration (YouTube non répertorié)
+  var VIDEO_EMBED_URL="";
+  if(VIDEO_EMBED_URL){
+    var f=document.createElement("iframe");
+    f.src=VIDEO_EMBED_URL;f.title="Présentation d'Einat";f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true;
+    document.getElementById("vid").appendChild(f);
+    document.getElementById("ph").style.display="none";
+  }
+})();
 </script>
 </body>
 </html>
