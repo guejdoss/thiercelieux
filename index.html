@@ -6,34 +6,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#02060c">
 <title>Einat, presque villageoise</title>
+<link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url("fonts/poppins-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url("fonts/poppins-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:"Bebas Neue";font-weight:400;font-display:swap;src:url("fonts/bebas-neue-latin-400-normal.woff2") format("woff2")}
 
-  :root{
-    --night:#02060c;
-    --chalk:#dfe9f2;
-    --blue:#4a7ba6;
-    --moon:#f3f0e4;
-    --ember:#f0a43a;
-    --panel:rgba(0,0,0,.89);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--night);
-    color:#fff;
-    font-family:"Poppins",Verdana,sans-serif;
-    font-size:15px;
-    line-height:24px;
-    min-height:100vh;
-    min-height:100svh;
-    overflow-x:hidden;
-  }
 
-  /* scène de nuit */
+  :root{--night:#02060c;--chalk:#dfe9f2;--ember:#f0a43a;--panel:rgba(0,0,0,.82)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--night);color:#fff;font-family:"Poppins",Verdana,sans-serif;font-size:17px;line-height:28px;overflow-x:hidden}
   #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
   .star{animation:tw 4s ease-in-out infinite}
   @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
@@ -46,154 +30,106 @@
   @keyframes blink{0%,86%,100%{opacity:0}88%,96%{opacity:1}92%{opacity:1;transform:scaleY(.1)}}
   .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay}
 
-  /* page */
-  .stage{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
-  .brand{text-align:center;margin-top:4px}
-  .kicker{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--chalk);opacity:.85}
-  .name{
-    font-family:"Bebas Neue",Impact,sans-serif;
-    font-weight:400;
-    font-size:clamp(88px,15vw,168px);
-    line-height:.86;
-    letter-spacing:.02em;
-    color:#fff;
-    margin-top:12px;
-    filter:url(#rough);
-    text-shadow:0 0 40px rgba(120,170,220,.25);
-    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .sub{
-    font-family:"Bebas Neue",Impact,sans-serif;
-    font-size:clamp(30px,4.6vw,54px);
-    line-height:1;
-    letter-spacing:.34em;
-    margin-top:6px;
-    padding-left:.34em;
-    color:var(--chalk);
-    filter:url(#rough);
-    animation:rise 1.2s .15s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  main{position:relative;z-index:2}
+  .ch{display:none;min-height:100vh;min-height:100svh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 20px;max-width:1080px;margin:0 auto}
+  .ch.on{display:flex}
+  .ch>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .ch>*:nth-child(2){animation-delay:.08s}.ch>*:nth-child(3){animation-delay:.16s}.ch>*:nth-child(4){animation-delay:.24s}.ch>*:nth-child(5){animation-delay:.32s}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
-  .panel{
-    width:min(1000px,100%);
-    margin-top:28px;
-    background:var(--panel);
-    border:1px solid rgba(255,255,255,.1);
-    border-radius:20px;
-    padding:22px 28px 22px;
-    box-shadow:0 30px 80px rgba(0,0,0,.6);
-    animation:rise 1s .3s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-  .tab{
-    appearance:none;cursor:pointer;
-    font:700 15px/18px "Poppins",Verdana,sans-serif;
-    color:#fff;background:rgba(0,0,0,.89);
-    border:1px solid #fff;border-radius:20px;
-    padding:8px 22px;
-    transition:background .2s,color .2s,transform .2s;
-  }
-  .tab:hover{transform:translateY(-2px)}
-  .tab[aria-selected="true"]{background:#fff;color:#000}
-  .tab:focus-visible,.btn:focus-visible,.flip:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+  .kicker,.tag{font-size:14px;line-height:20px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--chalk)}
+  .tag{color:var(--ember);margin-bottom:14px}
+  .name{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(110px,19vw,220px);line-height:.85;letter-spacing:.02em;margin-top:14px;filter:url(#rough);text-shadow:0 0 50px rgba(120,170,220,.3)}
+  .sub{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(30px,5vw,60px);line-height:1;letter-spacing:.3em;padding-left:.3em;margin-top:8px;color:var(--chalk);filter:url(#rough)}
+  h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:.95;letter-spacing:.03em;filter:url(#rough);max-width:14em}
+  .lead{font-size:clamp(18px,2.2vw,22px);line-height:1.55;color:#e9eef3;max-width:32em;margin-top:18px}
+  .small-lead{color:var(--chalk);font-weight:500}
+  .scroll-hint{margin-top:26px;font-size:14px;color:var(--chalk);opacity:.75}
 
-  .view{display:none;min-height:300px}
-  .view.on{display:block;animation:fade .5s ease both}
-  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .btn{appearance:none;cursor:pointer;margin-top:34px;font:700 17px/24px "Poppins",Verdana,sans-serif;color:#000;background:#fff;border:0;border-radius:999px;padding:15px 34px;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:pulse 2.6s ease-in-out infinite,rise .9s both;transition:transform .2s}
+  .btn:hover{transform:translateY(-3px) scale(1.03)}
+  .btn:focus-visible,.card:focus-visible,.sus:focus-visible{outline:3px solid var(--ember);outline-offset:4px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);animation:none;font-size:15px;padding:11px 26px}
+  .hidden{display:none!important}
 
-  h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:40px;line-height:44px;letter-spacing:.04em}
-  p{color:#e9eef3}
-  .big{font-size:20px;line-height:32px;color:#fff;max-width:30em}
-  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .whispers{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:14px;align-items:center;min-height:10px}
+  .whispers li{background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 24px;font-size:18px;line-height:28px;max-width:34em;animation:rise .6s both}
+  .whispers li b{color:var(--ember);font-weight:500}
 
-  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .chip{border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:4px 16px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
-  .chip:hover{background:#fff;color:#000}
-
-  .count{
-    border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:26px 20px;text-align:center;
-    background:radial-gradient(120% 120% at 50% 0%,rgba(74,123,166,.22),rgba(0,0,0,0) 70%);
-  }
-  .count b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:112px;line-height:100px;letter-spacing:.02em;filter:url(#rough)}
-  .count span{display:block;margin-top:10px;color:var(--chalk);font-size:14px;line-height:22px}
-
-  /* carte */
-  .cardwrap{display:flex;justify-content:center;perspective:1200px}
-  .flip{appearance:none;background:none;border:0;cursor:pointer;width:min(280px,70vw);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1);color:inherit}
-  .flip.turned{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;border:2px solid var(--chalk)}
+  .deck{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:30px;perspective:1400px}
+  .card{appearance:none;background:none;border:0;cursor:pointer;color:inherit;width:184px;aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1);animation:deal .7s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes deal{from{opacity:0;transform:translateY(-60px) rotate(-8deg)}to{opacity:1;transform:none}}
+  .card:hover:not(.turned){transform:translateY(-8px) rotate(-1.5deg)}
+  .card.turned{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:2px solid var(--chalk)}
   .front{background:radial-gradient(90% 70% at 50% 30%,#12304a,#050d16 75%)}
-  .back{transform:rotateY(180deg);background:radial-gradient(90% 70% at 50% 30%,#2a2314,#0b0905 75%);border-color:var(--ember)}
-  .face small{font-size:12px;line-height:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--chalk)}
-  .back small{color:var(--ember)}
-  .face strong{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:54px;line-height:52px;letter-spacing:.06em}
-  .face em{font-style:normal;font-size:14px;line-height:22px;color:#e9eef3}
-  .eye{width:84px;height:84px}
-  .facts{list-style:none;margin-top:6px}
-  .facts li{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-  .facts li:last-child{border:0}
-  .facts span{color:var(--chalk);font-size:13px;line-height:24px;letter-spacing:.08em;text-transform:uppercase}
-  .hint{margin-top:14px;font-size:13px;color:var(--chalk);text-align:center}
+  .front svg{width:64px;height:64px}
+  .front span{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--chalk);font-weight:500}
+  .back{transform:rotateY(180deg);background:radial-gradient(90% 70% at 50% 25%,#2a2314,#0b0905 78%);border-color:var(--ember)}
+  .back strong{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:32px;line-height:32px;letter-spacing:.04em;color:var(--ember)}
+  .back em{font-style:normal;font-size:15px;line-height:22px;color:#f1ece0}
 
-  /* plan */
-  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
-  .step{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px;background:rgba(255,255,255,.02);transition:transform .25s,border-color .25s,background .25s}
-  .step:hover{transform:translateY(-4px);border-color:#fff;background:rgba(74,123,166,.12)}
-  .step small{display:block;font-size:12px;line-height:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);font-weight:700}
-  .step h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:28px;line-height:32px;letter-spacing:.05em;margin-top:6px}
-  .step p{margin-top:4px}
-  .step.wide{grid-column:1/-1}
+  .night{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity 1.2s}
+  .night.on{opacity:1;pointer-events:auto}
+  .nline{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:.04em;max-width:13em;min-height:2.2em;display:flex;align-items:center;justify-content:center;filter:url(#rough);transition:opacity .6s}
+  .nline.out{opacity:0}
+  .nline .w{color:var(--ember)}
 
-  /* vidéo */
-  .vid{position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#05090e;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;text-align:center}
+  .suspects{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;width:100%;perspective:1400px}
+  .sus{appearance:none;cursor:pointer;color:inherit;text-align:center;position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s;background:none;border:0}
+  .sus .face{padding:20px 16px;justify-content:flex-start;gap:12px}
+  .sus .front{background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.22)}
+  .sus:hover:not(.done) .front{border-color:#fff}
+  .sus .who{font-family:"Bebas Neue",Impact,sans-serif;font-size:30px;line-height:30px;letter-spacing:.05em}
+  .sus .av{width:58px;height:58px;border-radius:50%;border:2px solid var(--chalk);display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:28px}
+  .sus q{font-size:16px;line-height:25px;color:#e9eef3;quotes:"« " " »"}
+  .sus .back strong{font-size:42px;line-height:42px}
+  .sus .back.vil{border-color:var(--chalk);background:radial-gradient(90% 70% at 50% 25%,#12304a,#050d16 78%)}
+  .sus .back.vil strong{color:var(--chalk)}
+  .sus.done{cursor:default}
+  .sus.turned{transform:rotateY(180deg)}
+  .sus.picked .face{box-shadow:0 0 0 3px #fff}
+  .verdict{margin-top:28px;max-width:34em;background:var(--panel);border:1px solid var(--ember);border-radius:18px;padding:20px 26px;font-size:19px;line-height:30px;animation:rise .6s both}
+  .verdict b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:40px;line-height:44px;color:var(--ember);letter-spacing:.04em}
+
+  .cabin{position:relative;width:260px;height:250px;margin-top:34px}
+  .roof{position:absolute;inset:0;border:3px solid #5b8fba;border-bottom:0;border-radius:130px 130px 0 0;background:#06111b;filter:url(#chalk)}
+  .doorway{position:absolute;left:50%;bottom:0;width:96px;height:150px;transform:translateX(-50%);perspective:600px}
+  .inside{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 60%,#ffd38a,#f0a43a 45%,#7a3d0c);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 rgba(240,164,58,0);transition:box-shadow 1.2s}
+  .inside span{font-family:"Bebas Neue";font-size:28px;letter-spacing:.08em;color:#2a1405}
+  .door{position:absolute;inset:0;background:#0a1a29;border:3px solid #5b8fba;transform-origin:left center;transition:transform 1.6s cubic-bezier(.3,.7,.2,1)}
+  .door i{position:absolute;right:12px;top:50%;width:9px;height:9px;border-radius:50%;background:#5b8fba}
+  .cabin.open .door{transform:rotateY(-105deg)}
+  .cabin.open .inside{box-shadow:0 0 120px 40px rgba(240,164,58,.55)}
+  .welcome{display:flex;flex-direction:column;align-items:center;margin-top:30px;animation:rise .9s both}
+  .vid{position:relative;aspect-ratio:16/9;width:min(720px,100%);margin-top:28px;border-radius:16px;overflow:hidden;background:#05090e;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
   .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .vid .ph{padding:24px}
-  .vid .ph b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:44px;line-height:46px;letter-spacing:.06em}
+  .vid .ph b{display:block;font-family:"Bebas Neue";font-weight:400;font-size:44px;line-height:46px;letter-spacing:.05em}
   .vid .ph span{color:var(--chalk)}
 
-  /* vote */
-  .vote{text-align:center;padding:10px 0 4px}
-  .vote .big{margin:12px auto 0}
-  .btn{
-    display:inline-block;appearance:none;cursor:pointer;text-decoration:none;
-    font:700 13px/26px "Poppins",Verdana,sans-serif;color:#000;background:#fff;
-    border:7px solid #fff;border-radius:15px;transition:transform .2s,box-shadow .2s;
-  }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,.18)}
-  .btn.xl{font-size:17px;line-height:30px;padding:0 26px;border-radius:20px;margin-top:26px}
-  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);border-width:1px;padding:5px 18px;border-radius:20px;font-size:14px;line-height:22px}
-  .ballot{display:none;margin-top:26px}
-  .ballot.on{display:block;animation:fade .6s ease both}
-  .ballot b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:56px;line-height:56px;letter-spacing:.06em;color:var(--ember)}
-  .ballot p{margin-top:6px}
-  .vote .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .moons{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px}
+  .moons .m{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--chalk);opacity:.5;transition:all .4s}
+  .moons .m.on{background:var(--moon,#f3f0e4);opacity:1;box-shadow:0 0 12px rgba(243,240,228,.7)}
+  .foot{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--chalk);opacity:.65;padding:0 0 26px}
 
-  .nav{display:flex;justify-content:space-between;margin-top:22px}
-  .nav .btn{visibility:visible}
-  .nav .btn[hidden]{visibility:hidden;display:inline-block}
-
-  .foot{margin-top:22px;font-size:12px;line-height:18px;color:var(--chalk);opacity:.7;text-align:center}
-
-  @media (max-width:760px){
-    .panel{padding:18px 16px}
-    .two{grid-template-columns:1fr;gap:24px}
-    .tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-4px;scrollbar-width:none}
-    .tabs::-webkit-scrollbar{display:none}
-    .tab{flex:0 0 auto;padding:7px 18px}
-    .steps{grid-template-columns:1fr}
-    .big{font-size:18px;line-height:28px}
-    .facts li{grid-template-columns:1fr;gap:0}
-    .count b{font-size:92px;line-height:84px}
+  @media (max-width:860px){
+    .suspects{grid-template-columns:repeat(2,1fr)}
+    .card{width:150px}
+    .moons{display:none}
   }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    .eyes{opacity:0}
+  @media (max-width:480px){
+    body{font-size:16px}
+    .suspects{grid-template-columns:1fr}
+    .sus{min-height:230px}
+    .card{width:142px}
+    .ch{padding:64px 18px}
   }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.eyes{opacity:0}}
+
 </style>
 </head>
 <body>
-
 <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -240,110 +176,93 @@
   <rect width="100%" height="100%" filter="url(#gr)"/>
 </svg>
 
-<main class="stage">
-  <header class="brand">
-    <div class="kicker">Saison 4 &middot; la dernière place</div>
+
+<nav class="moons" aria-label="Progression">
+  <span class="m on"></span><span class="m"></span><span class="m"></span><span class="m"></span><span class="m"></span><span class="m"></span>
+</nav>
+
+<main>
+
+  <!-- 0 : arrivée -->
+  <section class="ch on" id="c0">
+    <div class="kicker">Saison 4 &middot; une dernière place</div>
     <h1 class="name">EINAT</h1>
     <div class="sub">PRESQUE VILLAGEOISE</div>
-  </header>
+    <p class="lead">Je parle beaucoup. C'est justement ce qui rend les autres imprudents.</p>
+    <button class="btn" data-next="1">Entrer dans le village</button>
+    <div class="scroll-hint" aria-hidden="true">5 épreuves avant la dernière place</div>
+  </section>
 
-  <section class="panel" aria-label="Présentation">
-    <div class="tabs" role="tablist" aria-label="Sections">
-      <button class="tab" role="tab" id="t0" aria-controls="v0" aria-selected="true">Le village</button>
-      <button class="tab" role="tab" id="t1" aria-controls="v1" aria-selected="false">Ma carte</button>
-      <button class="tab" role="tab" id="t2" aria-controls="v2" aria-selected="false">Mon plan</button>
-      <button class="tab" role="tab" id="t3" aria-controls="v3" aria-selected="false">Vidéo</button>
-      <button class="tab" role="tab" id="t4" aria-controls="v4" aria-selected="false">Le vote</button>
-    </div>
+  <!-- 1 : je parle beaucoup -->
+  <section class="ch" id="c1">
+    <div class="tag">Épreuve 1 &middot; L'aveu</div>
+    <h2>Oui, je parle beaucoup.</h2>
+    <p class="lead">Pendant que vous comptez mes mots, moi je compte les vôtres.</p>
+    <button class="btn" id="listenBtn">Écouter ce qu'elle a entendu</button>
+    <ul class="whispers" id="whispers" aria-live="polite"></ul>
+    <button class="btn hidden" id="toCards" data-next="2">Tirer ses cartes</button>
+  </section>
 
-    <div class="view on" role="tabpanel" id="v0" aria-labelledby="t0">
-      <div class="two">
-        <div>
-          <h2>Le village dort. Une place reste libre.</h2>
-          <p class="big" style="margin-top:14px">Je connais les règles par coeur, le ton du narrateur et le silence qui suit une accusation. Je ne viens pas visiter la forêt. Je viens y jouer.</p>
-          <div class="chips"><span class="chip">Bluff</span><span class="chip">Stratégie</span><span class="chip">Intuition</span></div>
-        </div>
-        <div class="count">
-          <b id="nights">12</b>
-          <span id="nightsTxt">nuits avant le 31 décembre</span>
-        </div>
+  <!-- 2 : cartes -->
+  <section class="ch" id="c2">
+    <div class="tag">Épreuve 2 &middot; Le tirage</div>
+    <h2>Cinq cartes. Retourne-les toutes.</h2>
+    <p class="lead small-lead"><span id="flipCount">0</span> / 5 cartes révélées</p>
+    <div class="deck" id="deck"></div>
+    <button class="btn hidden" id="toNight" data-next="3">La nuit tombe</button>
+  </section>
+
+  <!-- 3 : la nuit -->
+  <section class="ch" id="c3">
+    <div class="tag">Épreuve 3 &middot; La nuit</div>
+    <h2>Le narrateur va parler.</h2>
+    <p class="lead">Pour voir ce qu'elle fait la nuit, il faut fermer les yeux.</p>
+    <button class="btn" id="nightBtn">Fermer les yeux</button>
+  </section>
+
+  <!-- 4 : assemblée -->
+  <section class="ch" id="c4">
+    <div class="tag">Épreuve 4 &middot; L'assemblée</div>
+    <h2>Un loup se cache parmi eux.</h2>
+    <p class="lead">Ton objectif : le démasquer. Lis, réfléchis, vote. Tu n'as qu'une voix.</p>
+    <div class="suspects" id="suspects"></div>
+    <div class="verdict hidden" id="verdict" aria-live="polite"></div>
+    <button class="btn hidden" id="toDoor" data-next="5">Le village a tranché</button>
+  </section>
+
+  <!-- 5 : la porte -->
+  <section class="ch" id="c5">
+    <div class="tag">Épreuve 5 &middot; La dernière cabane</div>
+    <h2>Il reste une cabane vide.</h2>
+    <p class="lead">Tu l'as vue écouter, analyser, lire et retourner tout un village. À toi de décider si elle entre.</p>
+    <div class="cabin" id="cabin">
+      <div class="roof"></div>
+      <div class="doorway">
+        <div class="inside"><span>EINAT</span></div>
+        <div class="door" id="door"><i></i></div>
       </div>
     </div>
-
-    <div class="view" role="tabpanel" id="v1" aria-labelledby="t1">
-      <div class="two">
-        <div>
-          <h2>Ma carte de rôle</h2>
-          <ul class="facts">
-            <li><span>Nom</span><div>Einat</div></li>
-            <li><span>Ville</span><div>Paris</div></li>
-            <li><span>Camp</span><div>Je ne dirai rien avant l'assemblée</div></li>
-            <li><span>Pouvoir</span><div>Parler au bon moment, et pas avant</div></li>
-            <li><span>Danger</span><div>Quelqu'un qui dit "faites-moi confiance" trop vite</div></li>
-          </ul>
-        </div>
-        <div>
-          <div class="cardwrap">
-            <button class="flip" id="flip" aria-label="Retourner la carte de rôle" aria-pressed="false">
-              <span class="face front">
-                <svg class="eye" viewBox="0 0 100 100" fill="none" stroke="#dfe9f2" stroke-width="3" filter="url(#chalk)" aria-hidden="true"><path d="M8 50 Q50 12 92 50 Q50 88 8 50Z"/><circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="6" fill="#dfe9f2"/></svg>
-                <small>Carte de rôle</small>
-                <em>Touche pour retourner</em>
-              </span>
-              <span class="face back">
-                <small>Rôle</small>
-                <strong>VILLAGEOISE</strong>
-                <em>Presque.</em>
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="view" role="tabpanel" id="v2" aria-labelledby="t2">
-      <h2>Comment je joue</h2>
-      <div class="steps">
-        <div class="step"><small>Le jour</small><h3>J'écoute</h3><p>Je parle peu et je note qui parle trop. Celui qui s'explique avant qu'on lui demande attire mon regard.</p></div>
-        <div class="step"><small>La nuit</small><h3>Je dors mal</h3><p>Surtout si quelqu'un affirme qu'il a très bien dormi.</p></div>
-        <div class="step"><small>L'assemblée</small><h3>Je vote avec une raison</h3><p>Une raison que je peux dire à voix haute, devant tout le village, sans baisser les yeux.</p></div>
-        <div class="step"><small>Les quêtes</small><h3>Je les prends au sérieux</h3><p>Ceux qui s'en fichent sont suspects. Ceux qui sourient trop en les faisant, encore plus.</p></div>
-        <div class="step wide"><small>Le dernier mot</small><h3>Loup ou villageoise ?</h3><p>Si je suis loup, vous ne le saurez pas. Si je suis villageoise, vous le saurez trop tard.</p></div>
-      </div>
-    </div>
-
-    <div class="view" role="tabpanel" id="v3" aria-labelledby="t3">
-      <h2 style="margin-bottom:16px">Ma présentation au village</h2>
-      <div class="vid" id="vid">
-        <div class="ph" id="ph"><b>Bientôt dans la forêt</b><span>La vidéo arrive. Le village sera prévenu.</span></div>
-      </div>
-    </div>
-
-    <div class="view" role="tabpanel" id="v4" aria-labelledby="t4">
-      <div class="vote">
-        <h2>Le village doit trancher</h2>
-        <p class="big">Un vote, une voix, une dernière place. Chaque villageois a le droit de se tromper.</p>
-        <button class="btn xl" id="voteBtn">Voter pour Einat</button>
-        <div class="ballot" id="ballot" aria-live="polite">
-          <b>Vote enregistré</b>
-          <p>Le village a parlé. Elle ne dira pas qui elle soupçonne.</p>
-          <div class="row"><a class="btn ghost" href="https://shortaudition.net/loupsgarous" target="_blank" rel="noopener">Ouvrir le formulaire officiel</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="nav">
-      <button class="btn" id="prev" hidden>&lt; Retour</button>
-      <button class="btn" id="next">Suivant &gt;</button>
+    <button class="btn" id="doorBtn">Lui ouvrir la porte</button>
+    <div class="welcome hidden" id="welcome">
+      <h2>Bienvenue au village.</h2>
+      <p class="lead">On se retrouve à l'assemblée. D'ici là, dormez bien. Enfin, essayez.</p>
+      <div class="vid" id="vid"><div class="ph" id="ph"><b>Sa confession arrive</b><span>Caméra fixe, cabane fermée, lumière basse.</span></div></div>
+      <button class="btn ghost" id="replay">Rejouer depuis le début</button>
     </div>
   </section>
 
-  <p class="foot">Page de fan, faite avec amour pour le village de Thiercelieux.</p>
 </main>
+
+<div class="night" id="night" aria-live="polite">
+  <div class="nline" id="nline"></div>
+  <button class="btn hidden" id="dayBtn">Le jour se lève</button>
+</div>
+
+<p class="foot">Page de fan, faite pour le village de Thiercelieux.</p>
 
 <script>
 (function(){
-  // générateur déterministe pour que la forêt soit toujours la même
+// générateur déterministe pour que la forêt soit toujours la même
   var s=7; function r(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }
   var NS="http://www.w3.org/2000/svg";
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
@@ -406,52 +325,109 @@
     el("ellipse",{cx:p[0]+22,cy:p[1],rx:6,ry:3.2,fill:"#f0a43a"},g);
   });
 
-  // compte à rebours
-  var end=new Date("2026-12-31T23:59:59+01:00").getTime();
-  var n=Math.max(0,Math.ceil((end-Date.now())/86400000));
-  document.getElementById("nights").textContent=n;
-  document.getElementById("nightsTxt").textContent=(n>1?"nuits":"nuit")+" avant le 31 décembre";
+  
 
-  // onglets
-  var tabs=[].slice.call(document.querySelectorAll(".tab")), views=[].slice.call(document.querySelectorAll(".view"));
-  var prev=document.getElementById("prev"), next=document.getElementById("next"), cur=0;
-  function go(i,push){
-    cur=Math.max(0,Math.min(tabs.length-1,i));
-    tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===cur?"true":"false");t.tabIndex=k===cur?0:-1;});
-    views.forEach(function(v,k){v.classList.toggle("on",k===cur);});
-    prev.hidden=cur===0; next.hidden=cur===tabs.length-1;
-    if(push!==false) history.replaceState(null,"","#"+cur);
-    tabs[cur].scrollIntoView({block:"nearest",inline:"center"});
+  var moons=[].slice.call(document.querySelectorAll(".moons .m"));
+  function unlock(i){
+    var c=document.getElementById("c"+i); if(!c) return;
+    c.classList.add("on");
+    moons.forEach(function(m,k){m.classList.toggle("on",k<=i);});
+    setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});},60);
   }
-  tabs.forEach(function(t,k){
-    t.addEventListener("click",function(){go(k);});
-    t.addEventListener("keydown",function(e){
-      if(e.key==="ArrowRight"){go(cur+1);tabs[cur].focus();}
-      if(e.key==="ArrowLeft"){go(cur-1);tabs[cur].focus();}
+  [].slice.call(document.querySelectorAll("[data-next]")).forEach(function(b){
+    b.addEventListener("click",function(){unlock(+b.getAttribute("data-next"));});
+  });
+
+  // 1 : ce qu'elle a entendu
+  var heard=[
+    "Tu as dit <b>« franchement »</b> trois fois. Juste avant de mentir.",
+    "Tu regardes la porte <b>chaque fois</b> qu'on parle de la nuit.",
+    "Tu as voté vite. <b>Trop vite.</b>",
+    "Tu as ri à la blague du maire. <b>Tu ne ris jamais.</b>"
+  ];
+  document.getElementById("listenBtn").addEventListener("click",function(){
+    var b=this; b.classList.add("hidden");
+    var ul=document.getElementById("whispers");
+    heard.forEach(function(t,i){setTimeout(function(){var li=document.createElement("li");li.innerHTML=t;ul.appendChild(li);
+      if(i===heard.length-1) setTimeout(function(){document.getElementById("toCards").classList.remove("hidden");},700);
+    },i*1100);});
+  });
+
+  // 2 : les cartes
+  var cards=[
+    ["Écoute active","Je retiens qui a dit quoi, à qui, et à quel moment."],
+    ["Sur-analyse","Un silence, un regard, un vote. Pour moi, rien n'est un détail."],
+    ["Lecture des émotions","Je sens la peur avant qu'elle arrive sur ton visage."],
+    ["Stratège dans l'âme","Trois coups d'avance. Et un plan de secours pour chacun."],
+    ["Le retournement","J'entre dans la tête du camp adverse, je joue sa stratégie mieux que lui, puis je la retourne contre lui."]
+  ];
+  var eye='<svg viewBox="0 0 100 100" fill="none" stroke="#dfe9f2" stroke-width="3" aria-hidden="true"><path d="M8 50 Q50 12 92 50 Q50 88 8 50Z"/><circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="6" fill="#dfe9f2"/></svg>';
+  var deck=document.getElementById("deck"), seen=0;
+  cards.forEach(function(c,i){
+    var b=document.createElement("button"); b.className="card"; b.style.animationDelay=(i*.12)+"s";
+    b.setAttribute("aria-label","Retourner la carte "+(i+1));
+    b.innerHTML='<span class="face front">'+eye+'<span>Carte '+(i+1)+'</span></span><span class="face back"><strong>'+c[0]+'</strong><em>'+c[1]+'</em></span>';
+    b.addEventListener("click",function(){
+      if(b.classList.contains("turned")) return;
+      b.classList.add("turned"); b.setAttribute("aria-label",c[0]+". "+c[1]);
+      seen++; document.getElementById("flipCount").textContent=seen;
+      if(seen===cards.length) setTimeout(function(){document.getElementById("toNight").classList.remove("hidden");},700);
     });
-  });
-  prev.addEventListener("click",function(){go(cur-1);});
-  next.addEventListener("click",function(){go(cur+1);});
-  var h=parseInt((location.hash||"").slice(1),10); go(isNaN(h)?0:h,false);
-
-  // carte
-  var flip=document.getElementById("flip");
-  flip.addEventListener("click",function(){var on=flip.classList.toggle("turned");flip.setAttribute("aria-pressed",on);});
-
-  // vote
-  document.getElementById("voteBtn").addEventListener("click",function(){
-    document.getElementById("ballot").classList.add("on");
-    this.textContent="Voté";
+    deck.appendChild(b);
   });
 
-  // vidéo : coller ici le lien d'intégration (YouTube non répertorié)
+  // 3 : la nuit
+  var lines=["Le village s'endort.","Les loups se réveillent.","<span class='w'>Einat</span> aussi.","Elle ne les combat pas.","Elle pense comme eux. Mieux qu'eux.","Au matin, ce sont eux qui votent <span class='w'>contre eux-mêmes</span>."];
+  var night=document.getElementById("night"), nl=document.getElementById("nline"), day=document.getElementById("dayBtn");
+  document.getElementById("nightBtn").addEventListener("click",function(){
+    night.classList.add("on"); nl.innerHTML=""; day.classList.add("hidden");
+    lines.forEach(function(t,i){
+      setTimeout(function(){nl.classList.add("out");setTimeout(function(){nl.innerHTML=t;nl.classList.remove("out");},500);},1200+i*2300);
+    });
+    setTimeout(function(){day.classList.remove("hidden");},1200+lines.length*2300);
+  });
+  day.addEventListener("click",function(){night.classList.remove("on");unlock(4);});
+
+  // 4 : l'assemblée
+  var sus=[
+    ["Le boulanger","B","Je n'ai rien entendu cette nuit. Je dormais, comme tout le monde.",0],
+    ["La chasseuse","C","Votez contre moi si vous voulez. Je n'ai rien à cacher.",0],
+    ["Einat","E","On se précipite. Écoutons tout le monde avant de voter.",1],
+    ["Le maire","M","Faites-moi confiance. J'ai une piste.",0]
+  ];
+  var box=document.getElementById("suspects"), voted=false, btns=[];
+  sus.forEach(function(s,i){
+    var b=document.createElement("button"); b.className="sus";
+    b.setAttribute("aria-label","Voter contre "+s[0]+" : "+s[2]);
+    b.innerHTML='<span class="face front"><span class="av">'+s[1]+'</span><span class="who">'+s[0]+'</span><q>'+s[2]+'</q></span>'+
+      '<span class="face back '+(s[3]?'':'vil')+'"><small style="font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#dfe9f2">'+s[0]+'</small><strong>'+(s[3]?'LOUP':'VILLAGEOIS')+'</strong></span>';
+    b.addEventListener("click",function(){
+      if(voted) return; voted=true; b.classList.add("picked");
+      btns.forEach(function(x,k){x.classList.add("done");setTimeout(function(){x.classList.add("turned");},500+k*250);});
+      var v=document.getElementById("verdict");
+      setTimeout(function(){
+        v.innerHTML = s[3]
+          ? "<b>Bien vu.</b>Tu es la seule personne du village à l'avoir démasquée. Les autres avaient déjà voté pour le boulanger, sur ses conseils."
+          : "<b>Raté.</b>Tu viens d'éliminer un innocent. Le loup, c'était Einat. Elle t'a fait voter sans jamais hausser la voix.";
+        v.classList.remove("hidden");
+        document.getElementById("toDoor").classList.remove("hidden");
+      },1800);
+    });
+    btns.push(b); box.appendChild(b);
+  });
+
+  // 5 : la porte
+  document.getElementById("doorBtn").addEventListener("click",function(){
+    this.classList.add("hidden");
+    document.getElementById("cabin").classList.add("open");
+    setTimeout(function(){document.getElementById("welcome").classList.remove("hidden");document.getElementById("welcome").scrollIntoView({behavior:"smooth",block:"center"});},1700);
+  });
+  document.getElementById("replay").addEventListener("click",function(){location.reload();window.scrollTo(0,0);});
+
+  // vidéo : coller ici le lien d'intégration YouTube (non répertorié)
   var VIDEO_EMBED_URL="";
-  if(VIDEO_EMBED_URL){
-    var f=document.createElement("iframe");
-    f.src=VIDEO_EMBED_URL;f.title="Présentation d'Einat";f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true;
-    document.getElementById("vid").appendChild(f);
-    document.getElementById("ph").style.display="none";
-  }
+  if(VIDEO_EMBED_URL){var f=document.createElement("iframe");f.src=VIDEO_EMBED_URL;f.title="Confession d'Einat";f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true;document.getElementById("vid").appendChild(f);document.getElementById("ph").style.display="none";}
+
 })();
 </script>
 </body>
