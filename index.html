@@ -548,12 +548,49 @@
   document.getElementById("replay").addEventListener("click",function(){location.reload();window.scrollTo(0,0);});
 
 
+
+  // musique originale du générique, jouée en direct par la page
+  var mus=null;
+  function musicStart(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    if(!snd.ctx){snd.ctx=new AC();snd.master=snd.ctx.createGain();snd.master.gain.value=1;snd.rev=snd.ctx.createConvolver();snd.rev.buffer=impulse(snd.ctx,3.5);
+      snd.revGain=snd.ctx.createGain();snd.revGain.gain.value=.45;snd.rev.connect(snd.revGain).connect(snd.master);snd.master.connect(snd.ctx.destination);}
+    var ctx=snd.ctx; ctx.resume(); var t0=ctx.currentTime+.1, dur=34, beat=60/84;
+    snd.master.gain.cancelScheduledValues(t0); snd.master.gain.setValueAtTime(1,t0);
+    var out=ctx.createGain(); out.gain.setValueAtTime(0,t0); out.gain.linearRampToValueAtTime(.9,t0+2.5); out.gain.setValueAtTime(.9,t0+dur-4); out.gain.linearRampToValueAtTime(0,t0+dur);
+    out.connect(snd.master); out.connect(snd.rev);
+    var nodes=[];
+    // nappe grave
+    [73.42,110].forEach(function(f,i){var o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=f;o.detune.value=i?-6:6;
+      var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=380;var g=ctx.createGain();g.gain.value=.07;
+      o.connect(lp).connect(g).connect(out);o.start(t0);o.stop(t0+dur);nodes.push(o);});
+    // arpège pincé en ré mineur
+    var seq=[293.66,349.23,440,329.63, 293.66,349.23,466.16,440, 261.63,329.63,392,349.23, 277.18,329.63,440,392];
+    for(var n=0,t=t0+2;t<t0+dur-3;n++,t+=beat/2){
+      var f=seq[n%seq.length]; var o=ctx.createOscillator();o.type="triangle";o.frequency.value=f;
+      var g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+beat*.9);
+      var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;o.connect(lp).connect(g).connect(out);o.start(t);o.stop(t+beat);
+    }
+    // tambours
+    for(var k=0,tt=t0+2+beat*8;tt<t0+dur-3;k++,tt+=beat*2){
+      var o2=ctx.createOscillator();o2.type="sine";o2.frequency.setValueAtTime(k%4===3?72:58,tt);o2.frequency.exponentialRampToValueAtTime(32,tt+.25);
+      var g2=ctx.createGain();g2.gain.setValueAtTime(0,tt);g2.gain.linearRampToValueAtTime(k%4===3?.55:.4,tt+.01);g2.gain.exponentialRampToValueAtTime(.001,tt+.5);
+      o2.connect(g2).connect(out);o2.start(tt);o2.stop(tt+.55);
+    }
+    mus={out:out,nodes:nodes};
+  }
+  function musicStop(){
+    if(!mus||!snd.ctx) return; var t=snd.ctx.currentTime, m=mus; mus=null;
+    m.out.gain.cancelScheduledValues(t); m.out.gain.setValueAtTime(m.out.gain.value,t); m.out.gain.linearRampToValueAtTime(0,t+.8);
+    setTimeout(function(){try{m.out.disconnect();}catch(e){}},1000);
+  }
+
   var cr=document.getElementById("credits"), roll=document.getElementById("roll");
   document.getElementById("creditsBtn").addEventListener("click",function(){
     roll.style.animation="none"; void roll.offsetWidth; roll.style.animation="";
-    cr.classList.add("on");
+    cr.classList.add("on"); musicStop(); musicStart();
   });
-  function closeCr(){cr.classList.remove("on");}
+  function closeCr(){cr.classList.remove("on"); musicStop();}
   document.getElementById("closeCredits").addEventListener("click",closeCr);
   document.getElementById("backVillage").addEventListener("click",closeCr);
   cr.addEventListener("click",function(e){if(e.target===cr)closeCr();});
