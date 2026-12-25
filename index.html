@@ -127,10 +127,11 @@
   .credits.on .roll{animation:roll 30s linear forwards}
   @keyframes roll{from{transform:translateY(0)}to{transform:translateY(calc(-100% - 0px))}}
   .ck{font-size:14px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ember)}
-  .ct{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(56px,8vw,96px);line-height:1;letter-spacing:.04em;margin:10px 0 70px;filter:url(#rough)}
-  .cl{margin:0 auto 46px;max-width:30em}
-  .cl span{display:block;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--chalk)}
-  .cl b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:.04em;margin-top:6px;text-wrap:balance}
+  .ct{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(56px,8vw,96px);line-height:1;letter-spacing:.04em;margin:10px 0 60px;filter:url(#rough)}
+  .cl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-items:baseline;max-width:1000px;margin:0 auto 26px;text-align:left}
+  .cl span{text-align:right;font-size:15px;line-height:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--chalk)}
+  .cl b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:.04em}
+  @media (max-width:640px){.cl{grid-template-columns:1fr;row-gap:2px;text-align:center}.cl span{text-align:center}}
   .cend{font-size:clamp(20px,2.4vw,26px);line-height:1.6;margin-top:90px;color:#fff;text-wrap:balance}
   .cfin{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(90px,14vw,160px);line-height:1;color:var(--ember);margin-top:60px;filter:url(#rough)}
   .roll .btn{margin-top:30px;margin-bottom:12vh}
@@ -305,7 +306,7 @@
     <div class="cl"><span>Nombre de fois où elle a dit « je vous écoute »</span><b>212</b></div>
     <div class="cl"><span>Nombre de fois où elle écoutait vraiment</span><b>212</b></div>
     <div class="cl"><span>Joueurs qui l'ont soupçonnée</span><b>Un seul. Éliminé le lendemain.</b></div>
-    <div class="cl"><span>Repère pendant le tournage</span><b>Un grain de beauté sur la main droite</b></div>
+    <div class="cl"><span>Repère pendant le tournage</span><b>Son grain de beauté, main droite</b></div>
     <div class="cl"><span>Remerciements</span><b>Les 37 caméras, pour leur patience</b></div>
     <p class="cnote">Aucun villageois n'a été blessé pendant le tournage.<br>Enfin, presque.</p>
     <p class="cfin">FIN</p>
