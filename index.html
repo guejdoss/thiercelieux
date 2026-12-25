@@ -555,7 +555,7 @@
     var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
     if(!snd.ctx){snd.ctx=new AC();snd.master=snd.ctx.createGain();snd.master.gain.value=1;snd.rev=snd.ctx.createConvolver();snd.rev.buffer=impulse(snd.ctx,3.5);
       snd.revGain=snd.ctx.createGain();snd.revGain.gain.value=.45;snd.rev.connect(snd.revGain).connect(snd.master);snd.master.connect(snd.ctx.destination);}
-    var ctx=snd.ctx; ctx.resume(); var t0=ctx.currentTime+.1, beat=60/112, dur=31;
+    var ctx=snd.ctx; ctx.resume(); var t0=ctx.currentTime+.1, beat=60/124, dur=31;
     snd.master.gain.cancelScheduledValues(t0); snd.master.gain.setValueAtTime(1,t0);
     var out=ctx.createGain(); out.gain.setValueAtTime(0,t0); out.gain.linearRampToValueAtTime(.9,t0+1.2); out.gain.setValueAtTime(.9,t0+dur-2.5); out.gain.linearRampToValueAtTime(0,t0+dur);
     out.connect(snd.master); out.connect(snd.rev);
@@ -575,10 +575,10 @@
       if(t>=gapS && t<gapE) continue;
       var partB=t>=B, bi=Math.floor((t-t0)/bar)%4, step=n%16;
       var arp=partB?arpB:arpA, bass=partB?bassB:bassA;
-      if(t>=t0+bar*2 || partB) note(arp[step]*(partB?1:1),t,beat*.45,"square",partB?.05:.04,partB?3200:2200);
+      if(t>=t0+bar || partB) note(arp[step]*(partB?1:1),t,beat*.45,"square",partB?.05:.04,partB?3200:2200);
       if(n%2===0) note(bass[bi]*(1),t,beat*.9,"sawtooth",.12,520);
-      if(t>=t0+bar*4){ hat(t, n%2?.05:.09); if(n%2===0) kick(t,partB?.9:.7); if(n%4===2) snare(t,partB?.35:.25); }
-      if(partB && n%2===1) kick(t,.35);
+      if(t>=t0+bar*2){ hat(t, n%2?.11:.04); if(n%2===0) kick(t,partB?.95:.8); if(n%4===2){ snare(t,partB?.4:.3); snare(t+.012,.15);} }
+      if(partB && n%8===7) kick(t,.45);
     }
     // le trou : silence, un battement de cœur, puis une montée
     [0,.24].forEach(function(o,j){var tt=gapS+.2+o;var os=ctx.createOscillator();os.frequency.setValueAtTime(j?70:62,tt);os.frequency.exponentialRampToValueAtTime(34,tt+.18);var g=ctx.createGain();g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(j?.6:.85,tt+.015);g.gain.exponentialRampToValueAtTime(.001,tt+.32);os.connect(g).connect(out);os.start(tt);os.stop(tt+.35);});
