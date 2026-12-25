@@ -112,6 +112,19 @@
   .vid .ph b{display:block;font-family:"Bebas Neue";font-weight:400;font-size:44px;line-height:46px;letter-spacing:.05em}
   .vid .ph span{color:var(--chalk)}
 
+
+  .credits{position:fixed;inset:0;z-index:25;background:#000;overflow:hidden;opacity:0;pointer-events:none;transition:opacity 1s}
+  .credits.on{opacity:1;pointer-events:auto}
+  .roll{position:absolute;left:0;right:0;top:100%;text-align:center;padding:0 20px}
+  .credits.on .roll{animation:roll 26s linear forwards}
+  @keyframes roll{from{transform:translateY(0)}to{transform:translateY(calc(-100% - 100vh + 40vh))}}
+  .ck{font-size:14px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ember)}
+  .ct{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(56px,8vw,96px);line-height:1;letter-spacing:.04em;margin:10px 0 70px;filter:url(#rough)}
+  .cl{margin:0 auto 46px;max-width:30em}
+  .cl span{display:block;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--chalk)}
+  .cl b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:.04em;margin-top:6px;text-wrap:balance}
+  .cend{font-size:clamp(20px,2.4vw,26px);line-height:1.6;margin-top:90px;color:#fff;text-wrap:balance}
+  .cfin{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(90px,14vw,160px);line-height:1;color:var(--ember);margin-top:60px;filter:url(#rough)}
   .moons{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px}
   .moons .m{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--chalk);opacity:.5;transition:all .4s}
   .moons .m.on{background:var(--moon,#f3f0e4);opacity:1;box-shadow:0 0 12px rgba(243,240,228,.7)}
@@ -194,7 +207,7 @@
     <div class="sub">PRESQUE VILLAGEOISE</div>
     <p class="lead">Je parle beaucoup. C'est justement ce qui rend les autres imprudents.</p>
     <button class="btn" data-next="1">Entrer dans le village</button>
-    <div class="scroll-hint" aria-hidden="true">5 épreuves avant la dernière place</div>
+    <div class="scroll-hint" aria-hidden="true">5 épreuves, puis la fin de la saison</div>
   </section>
 
   <!-- 1 : je parle beaucoup -->
@@ -251,6 +264,7 @@
       <h2>Bienvenue au village.</h2>
       <p class="lead">On se retrouve à l'assemblée. D'ici là, dormez bien. Enfin, essayez.</p>
       <div class="vid" id="vid"><div class="ph" id="ph"><b>Sa confession arrive</b><span>Caméra fixe, cabane fermée, lumière basse.</span></div></div>
+      <button class="btn" id="creditsBtn">Voir la fin de la saison 4</button>
       <button class="btn ghost" id="replay">Rejouer depuis le début</button>
     </div>
   </section>
@@ -261,6 +275,24 @@
   <div class="nline" id="nline"></div>
   <button class="btn hidden" id="dayBtn">Le jour se lève</button>
   <button class="mute" id="muteBtn">Couper le son</button>
+</div>
+
+
+<div class="credits" id="credits" aria-live="polite">
+  <button class="mute" id="closeCredits">Fermer</button>
+  <div class="roll" id="roll">
+    <p class="ck">Loups Garous &middot; Saison 4</p>
+    <p class="ct">Épisode final</p>
+    <div class="cl"><span>Gagnante</span><b>Einat</b></div>
+    <div class="cl"><span>Camp</span><b>Elle ne l'a jamais dit</b></div>
+    <div class="cl"><span>Joueurs éliminés sur ses conseils</span><b>Tous</b></div>
+    <div class="cl"><span>Stratégie</span><b>Einat</b></div>
+    <div class="cl"><span>Direction artistique de cette page</span><b>Einat</b></div>
+    <div class="cl"><span>Casting de la dernière place</span><b>Einat, d'une certaine façon</b></div>
+    <div class="cl"><span>Date à laquelle elle a gagné</span><b>Bien avant le tournage</b></div>
+    <p class="cend">Vous pensiez lui offrir une place.<br>Elle avait déjà gagné la saison.</p>
+    <p class="cfin">FIN</p>
+  </div>
 </div>
 
 <p class="foot">Page de fan, faite pour le village de Thiercelieux.</p>
@@ -479,6 +511,14 @@
     setTimeout(function(){document.getElementById("welcome").classList.remove("hidden");document.getElementById("welcome").scrollIntoView({behavior:"smooth",block:"center"});},1700);
   });
   document.getElementById("replay").addEventListener("click",function(){location.reload();window.scrollTo(0,0);});
+
+
+  var cr=document.getElementById("credits"), roll=document.getElementById("roll");
+  document.getElementById("creditsBtn").addEventListener("click",function(){
+    roll.style.animation="none"; void roll.offsetWidth; roll.style.animation="";
+    cr.classList.add("on");
+  });
+  document.getElementById("closeCredits").addEventListener("click",function(){cr.classList.remove("on");});
 
   // vidéo : coller ici le lien d'intégration YouTube (non répertorié)
   var VIDEO_EMBED_URL="";
