@@ -29,6 +29,11 @@
   @keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
   .eyes{animation:blink 9s infinite;transform-box:fill-box;transform-origin:center}
   @keyframes blink{0%,86%,100%{opacity:0}88%,96%{opacity:1}92%{opacity:1;transform:scaleY(.1)}}
+  #dawn{opacity:0;transition:opacity 3s ease}
+  #stars,#moon,.moonglow{transition:opacity 3s ease}
+  body.day #dawn{opacity:1}
+  body.day #stars,body.day #moon,body.day .moonglow{opacity:0!important}
+  body.day .eyes{display:none}
   .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay}
 
   main{position:relative;z-index:2}
@@ -115,9 +120,12 @@
 
   .credits{position:fixed;inset:0;z-index:25;background:#000;overflow:hidden;opacity:0;pointer-events:none;transition:opacity 1s}
   .credits.on{opacity:1;pointer-events:auto}
+  .credits .mute{position:fixed;z-index:30}
+  .roll{pointer-events:none}.roll .btn{pointer-events:auto}
+  .cnote{font-size:clamp(17px,2vw,21px);line-height:1.6;margin-top:80px;color:var(--chalk);text-wrap:balance}
   .roll{position:absolute;left:0;right:0;top:100%;text-align:center;padding:0 20px}
-  .credits.on .roll{animation:roll 26s linear forwards}
-  @keyframes roll{from{transform:translateY(0)}to{transform:translateY(calc(-100% - 100vh + 40vh))}}
+  .credits.on .roll{animation:roll 30s linear forwards}
+  @keyframes roll{from{transform:translateY(0)}to{transform:translateY(calc(-100% - 0px))}}
   .ck{font-size:14px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ember)}
   .ct{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(56px,8vw,96px);line-height:1;letter-spacing:.04em;margin:10px 0 70px;filter:url(#rough)}
   .cl{margin:0 auto 46px;max-width:30em}
@@ -125,8 +133,13 @@
   .cl b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:.04em;margin-top:6px;text-wrap:balance}
   .cend{font-size:clamp(20px,2.4vw,26px);line-height:1.6;margin-top:90px;color:#fff;text-wrap:balance}
   .cfin{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(90px,14vw,160px);line-height:1;color:var(--ember);margin-top:60px;filter:url(#rough)}
+  .roll .btn{margin-top:30px;margin-bottom:12vh}
   .moons{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px}
-  .moons .m{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--chalk);opacity:.5;transition:all .4s}
+  .moons .m{appearance:none;cursor:pointer;background:transparent;padding:0;position:relative;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--chalk);opacity:.5;transition:all .3s}
+  .moons .m:hover{opacity:1;transform:scale(1.25)}
+  .moons .m.cur{outline:2px solid var(--ember);outline-offset:3px}
+  .moons .m em{position:absolute;right:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 14px/20px "Poppins",Verdana,sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .moons .m:hover em,.moons .m:focus-visible em{opacity:1}
   .moons .m.on{background:var(--moon,#f3f0e4);opacity:1;box-shadow:0 0 12px rgba(243,240,228,.7)}
   .foot{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--chalk);opacity:.65;padding:0 0 26px}
 
@@ -154,6 +167,7 @@
       <stop offset=".55" stop-color="#07182a"/>
       <stop offset="1" stop-color="#0e2c46"/>
     </linearGradient>
+    <linearGradient id="dawnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22405f"/><stop offset=".5" stop-color="#6e7c93"/><stop offset=".78" stop-color="#c99a7a"/><stop offset="1" stop-color="#e8b27a"/></linearGradient>
     <radialGradient id="mg" cx=".5" cy=".5" r=".5">
       <stop offset="0" stop-color="#cfe2f5" stop-opacity=".55"/>
       <stop offset="1" stop-color="#cfe2f5" stop-opacity="0"/>
@@ -176,9 +190,10 @@
     </filter>
   </defs>
   <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect id="dawn" width="1600" height="900" fill="url(#dawnG)"/>
   <g id="stars"></g>
   <circle class="moonglow" cx="1440" cy="168" r="150" fill="url(#mg)"/>
-  <circle cx="1440" cy="168" r="46" fill="#f3f0e4" mask="url(#crescent)"/>
+  <circle id="moon" cx="1440" cy="168" r="46" fill="#f3f0e4" mask="url(#crescent)"/>
   <g id="far"></g>
   <ellipse class="fog" cx="600" cy="700" rx="700" ry="90" fill="url(#fg)"/>
   <g id="cabins" filter="url(#chalk)"></g>
@@ -195,7 +210,7 @@
 
 
 <nav class="moons" aria-label="Progression">
-  <span class="m on"></span><span class="m"></span><span class="m"></span><span class="m"></span><span class="m"></span><span class="m"></span>
+  <button class="m on" data-go="0" aria-label="Arrivée" title="Arrivée"><em>Arrivée</em></button><button class="m" data-go="1" aria-label="L'aveu" title="L'aveu"><em>L'aveu</em></button><button class="m" data-go="2" aria-label="Le tirage" title="Le tirage"><em>Le tirage</em></button><button class="m" data-go="3" aria-label="La nuit" title="La nuit"><em>La nuit</em></button><button class="m" data-go="4" aria-label="L'assemblée" title="L'assemblée"><em>L'assemblée</em></button><button class="m" data-go="5" aria-label="La dernière cabane" title="La dernière cabane"><em>La dernière cabane</em></button>
 </nav>
 
 <main>
@@ -284,14 +299,17 @@
     <p class="ck">Loups Garous &middot; Saison 4</p>
     <p class="ct">Épisode final</p>
     <div class="cl"><span>Gagnante</span><b>Einat</b></div>
-    <div class="cl"><span>Camp</span><b>Elle ne l'a jamais dit</b></div>
-    <div class="cl"><span>Joueurs éliminés sur ses conseils</span><b>Tous</b></div>
-    <div class="cl"><span>Stratégie</span><b>Einat</b></div>
-    <div class="cl"><span>Direction artistique de cette page</span><b>Einat</b></div>
-    <div class="cl"><span>Casting de la dernière place</span><b>Einat, d'une certaine façon</b></div>
-    <div class="cl"><span>Date à laquelle elle a gagné</span><b>Bien avant le tournage</b></div>
-    <p class="cend">Vous pensiez lui offrir une place.<br>Elle avait déjà gagné la saison.</p>
+    <div class="cl"><span>Son camp</span><b>Toujours pas confirmé</b></div>
+    <div class="cl"><span>Matière fournie au montage</span><b>Environ 400 heures</b></div>
+    <div class="cl"><span>Monteurs</span><b>Épuisés mais ravis</b></div>
+    <div class="cl"><span>Nombre de fois où elle a dit « je vous écoute »</span><b>212</b></div>
+    <div class="cl"><span>Nombre de fois où elle écoutait vraiment</span><b>212</b></div>
+    <div class="cl"><span>Joueurs qui l'ont soupçonnée</span><b>Un seul. Éliminé le lendemain.</b></div>
+    <div class="cl"><span>Repère pendant le tournage</span><b>Un grain de beauté sur la main droite</b></div>
+    <div class="cl"><span>Remerciements</span><b>Les 37 caméras, pour leur patience</b></div>
+    <p class="cnote">Aucun villageois n'a été blessé pendant le tournage.<br>Enfin, presque.</p>
     <p class="cfin">FIN</p>
+    <button class="btn" id="backVillage">Revenir au village</button>
   </div>
 </div>
 
@@ -369,7 +387,23 @@
     var c=document.getElementById("c"+i); if(!c) return;
     c.classList.add("on");
     moons.forEach(function(m,k){m.classList.toggle("on",k<=i);});
+    document.body.classList.toggle("day", i===4);
     setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});},60);
+  }
+  moons.forEach(function(m,k){
+    m.addEventListener("click",function(){
+      for(var j=0;j<=k;j++){var cj=document.getElementById("c"+j); if(cj) cj.classList.add("on");}
+      unlock(k);
+    });
+  });
+  // jour ou nuit selon la section visible
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting && e.intersectionRatio>.5){
+        var k=+e.target.id.slice(1); document.body.classList.toggle("day",k===4);
+        moons.forEach(function(m,j){m.classList.toggle("cur",j===k);});
+      }});},{threshold:[.5]});
+    [].slice.call(document.querySelectorAll(".ch")).forEach(function(c){io.observe(c);});
   }
   [].slice.call(document.querySelectorAll("[data-next]")).forEach(function(b){
     b.addEventListener("click",function(){unlock(+b.getAttribute("data-next"));});
@@ -518,7 +552,11 @@
     roll.style.animation="none"; void roll.offsetWidth; roll.style.animation="";
     cr.classList.add("on");
   });
-  document.getElementById("closeCredits").addEventListener("click",function(){cr.classList.remove("on");});
+  function closeCr(){cr.classList.remove("on");}
+  document.getElementById("closeCredits").addEventListener("click",closeCr);
+  document.getElementById("backVillage").addEventListener("click",closeCr);
+  cr.addEventListener("click",function(e){if(e.target===cr)closeCr();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCr();});
 
   // vidéo : coller ici le lien d'intégration YouTube (non répertorié)
   var VIDEO_EMBED_URL="";
